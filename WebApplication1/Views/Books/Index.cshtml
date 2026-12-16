@@ -1,0 +1,148 @@
+@model BooksIndexViewModel
+
+@{
+	ViewData["Title"] = "Books";
+}
+
+<section class="library-hero mb-4">
+	<div>
+		<p class="eyebrow mb-2">CATALOGUE</p>
+		<h1 class="display-6 fw-bold mb-2">Library Management System</h1>
+		<p class="mb-0 text-secondary">Manage your collection and keep every title within reach.</p>
+	</div>
+	<div class="book-count" aria-label="Total books in catalogue">
+		<span class="book-count-number">@Model.Books.Count</span>
+		<span class="book-count-label">@((Model.Books.Count == 1) ? "book" : "books")</span>
+	</div>
+</section>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+	<div class="alert alert-success alert-dismissible fade show" role="status">
+		@statusMessage
+		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	</div>
+}
+
+<div class="row g-4 align-items-start">
+	<div class="col-12 col-lg-4">
+		<section class="card library-card">
+			<div class="card-body p-4">
+				<h2 class="h4 fw-semibold mb-1">Add a book</h2>
+				<p class="text-secondary small mb-4">Enter the book details to add it to your catalogue.</p>
+				<form asp-action="Create" method="post">
+					<div asp-validation-summary="All" class="text-danger small mb-3"></div>
+					<div class="mb-3">
+						<label asp-for="NewBook.Title" class="form-label"></label>
+						<input asp-for="NewBook.Title" class="form-control" placeholder="e.g. The Great Gatsby" />
+						<span asp-validation-for="NewBook.Title" class="text-danger small"></span>
+					</div>
+					<div class="mb-3">
+						<label asp-for="NewBook.Author" class="form-label"></label>
+						<input asp-for="NewBook.Author" class="form-control" placeholder="Author name" />
+						<span asp-validation-for="NewBook.Author" class="text-danger small"></span>
+					</div>
+					<div class="mb-3">
+						<label asp-for="NewBook.ISBN" class="form-label"></label>
+						<input asp-for="NewBook.ISBN" class="form-control" placeholder="ISBN" />
+						<span asp-validation-for="NewBook.ISBN" class="text-danger small"></span>
+					</div>
+					<div class="row g-3 mb-4">
+						<div class="col-7">
+							<label asp-for="NewBook.PublishedYear" class="form-label"></label>
+							<input asp-for="NewBook.PublishedYear" class="form-control" type="number" min="1000" max="9999" placeholder="e.g. 2024" />
+							<span asp-validation-for="NewBook.PublishedYear" class="text-danger small"></span>
+						</div>
+						<div class="col-5">
+							<label asp-for="NewBook.Quantity" class="form-label"></label>
+							<input asp-for="NewBook.Quantity" class="form-control" type="number" min="0" max="100000" />
+							<span asp-validation-for="NewBook.Quantity" class="text-danger small"></span>
+						</div>
+					</div>
+					<button type="submit" class="btn btn-primary w-100">Add book</button>
+				</form>
+			</div>
+		</section>
+	</div>
+
+	<div class="col-12 col-lg-8">
+		<section class="card library-card">
+			<div class="card-body p-0">
+				<div class="p-4 pb-3">
+					<div class="mb-3">
+						<h2 class="h4 fw-semibold mb-1">Book collection</h2>
+						<p class="text-secondary small mb-0">Browse and update your catalogue.</p>
+					</div>
+					<form asp-action="Index" method="get" class="row g-2" role="search">
+						<div class="col">
+							<label for="searchTerm" class="visually-hidden">Search by title or author</label>
+							<input id="searchTerm" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search by title or author" />
+						</div>
+						<div class="col-auto">
+							<button type="submit" class="btn btn-primary">Search</button>
+							@if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+							{
+								<a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+							}
+						</div>
+					</form>
+				</div>
+				@if (Model.Books.Count == 0)
+				{
+					<div class="empty-state mx-4 mb-4">
+						@if (string.IsNullOrWhiteSpace(Model.SearchTerm))
+						{
+							<p class="fw-semibold mb-1">No books yet</p>
+							<p class="text-secondary mb-0">Add your first book using the form.</p>
+						}
+						else
+						{
+							<p class="fw-semibold mb-1">No matching books</p>
+							<p class="text-secondary mb-0">Try a different title or author.</p>
+						}
+					</div>
+				}
+				else
+				{
+					<div class="table-responsive">
+						<table class="table table-hover align-middle mb-0">
+							<thead>
+								<tr>
+									<th scope="col">Book</th>
+									<th scope="col">ISBN</th>
+									<th scope="col">Year</th>
+									<th scope="col">Qty</th>
+									<th scope="col" class="text-end">Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach (var book in Model.Books)
+								{
+									<tr>
+										<td>
+											<div class="fw-semibold">@book.Title</div>
+											<div class="small text-secondary">@book.Author</div>
+										</td>
+										<td class="text-nowrap">@book.ISBN</td>
+										<td>@book.PublishedYear</td>
+										<td><span class="quantity-pill">@book.Quantity</span></td>
+										<td>
+											<div class="d-flex justify-content-end gap-2">
+												<a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+												<a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+											</div>
+										</td>
+									</tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				}
+			</div>
+		</section>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

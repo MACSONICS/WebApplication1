@@ -1,0 +1,147 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.navbar {
+  min-height: 68px;
+}
+
+.navbar-brand {
+  letter-spacing: -0.02em;
+}
+
+.library-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 0 1rem;
+}
+
+.eyebrow {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.book-count {
+  display: flex;
+  min-width: 88px;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  background: #fff;
+}
+
+.book-count-number {
+  color: #2457d6;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.book-count-label,
+.quantity-pill {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.library-card {
+  overflow: hidden;
+  border: 1px solid #e6eaf1;
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px rgb(15 23 42 / 4%);
+}
+
+.library-card .form-control {
+  min-height: 44px;
+  border-color: #dce2eb;
+}
+
+.library-card .form-control:focus {
+  border-color: #7395f5;
+}
+
+.library-card .table > :not(caption) > * > * {
+  padding: 0.9rem 0.8rem;
+}
+
+.library-card thead th {
+  color: #64748b;
+  background: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.quantity-pill {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #edf2ff;
+  color: #3156b5;
+  text-align: center;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 2.5rem 1rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.form-card {
+  max-width: 760px;
+}
+
+@media (max-width: 575.98px) {
+  .library-hero {
+    align-items: flex-start;
+  }
+
+  .library-hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .book-count {
+    min-width: 68px;
+    padding: 0.55rem 0.7rem;
+  }
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}

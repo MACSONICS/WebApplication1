@@ -1,0 +1,55 @@
+@model Book
+
+@{
+	ViewData["Title"] = "Edit book";
+}
+
+<div class="form-page-heading mb-4">
+	<p class="eyebrow mb-2">CATALOGUE</p>
+	<h1 class="h2 fw-bold mb-1">Edit book</h1>
+	<p class="text-secondary mb-0">Update the details for this title.</p>
+</div>
+
+<div class="card library-card form-card">
+	<div class="card-body p-4 p-md-5">
+		<form asp-action="Edit" method="post">
+			<input type="hidden" asp-for="Id" />
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+			<div class="row g-3">
+				<div class="col-12">
+					<label asp-for="Title" class="form-label"></label>
+					<input asp-for="Title" class="form-control" />
+					<span asp-validation-for="Title" class="text-danger small"></span>
+				</div>
+				<div class="col-md-6">
+					<label asp-for="Author" class="form-label"></label>
+					<input asp-for="Author" class="form-control" />
+					<span asp-validation-for="Author" class="text-danger small"></span>
+				</div>
+				<div class="col-md-6">
+					<label asp-for="ISBN" class="form-label"></label>
+					<input asp-for="ISBN" class="form-control" />
+					<span asp-validation-for="ISBN" class="text-danger small"></span>
+				</div>
+				<div class="col-md-6">
+					<label asp-for="PublishedYear" class="form-label"></label>
+					<input asp-for="PublishedYear" class="form-control" type="number" min="1000" max="9999" />
+					<span asp-validation-for="PublishedYear" class="text-danger small"></span>
+				</div>
+				<div class="col-md-6">
+					<label asp-for="Quantity" class="form-label"></label>
+					<input asp-for="Quantity" class="form-control" type="number" min="0" max="100000" />
+					<span asp-validation-for="Quantity" class="text-danger small"></span>
+				</div>
+			</div>
+			<div class="d-flex gap-2 mt-4">
+				<button type="submit" class="btn btn-primary">Save changes</button>
+				<a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+			</div>
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}
